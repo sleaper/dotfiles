@@ -3,3 +3,7 @@
 {{- if eq .chezmoi.os "darwin" }}
 .config/hypr
 {{- end }}
+
+{{- if ne .chezmoi.os "darwin" }}
+.aerospace.toml
+{{- end }}
