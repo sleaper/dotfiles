@@ -48,6 +48,11 @@ vim.o.filetype = "on"
 vim.g.coqtail_treat_stderr_as_warning = 1
 vim.g.coqtail_coq_prog = "coqtop"
 
+vim.o.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+	command = "checktime",
+})
+
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>")
 vim.keymap.set("n", "<leader>m", "<cmd>make<CR>")
@@ -217,6 +222,9 @@ require("telescope").setup({
 pcall(require("telescope").load_extension, "fzf")
 pcall(require("telescope").load_extension, "ui-select")
 
+-- live-preview.nvim
+vim.pack.add({ gh("brianhuster/live-preview.nvim") })
+
 local builtin = require("telescope.builtin")
 vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
 vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
@@ -333,7 +341,6 @@ require("mason").setup({})
 local servers = {
 	clangd = {},
 	zls = {},
-	gopls = {},
 	pyright = {},
 	rust_analyzer = {},
 	ts_ls = {},
