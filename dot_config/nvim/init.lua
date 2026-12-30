@@ -225,6 +225,19 @@ pcall(require("telescope").load_extension, "ui-select")
 -- live-preview.nvim
 vim.pack.add({ gh("brianhuster/live-preview.nvim") })
 
+-- Typst live preview in the default browser
+vim.pack.add({ { src = gh("chomosuke/typst-preview.nvim"), version = vim.version.range("1.*") } })
+require("typst-preview").setup({})
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "typst",
+	callback = function(event)
+		vim.keymap.set("n", "<leader>tp", "<cmd>TypstPreviewToggle<cr>", {
+			buffer = event.buf,
+			desc = "[T]ypst [P]review",
+		})
+	end,
+})
+
 local builtin = require("telescope.builtin")
 vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
 vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
@@ -298,7 +311,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
 		local client = vim.lsp.get_client_by_id(event.data.client_id)
-		if client and client:supports_method("textDocument/documentHighlight", event.buf) then
+		-- Highlight references of the word under cursor on CursorHold (disabled; set to true to re-enable)
+		local enable_reference_highlight = false
+		if enable_reference_highlight and client and client:supports_method("textDocument/documentHighlight", event.buf) then
 			local highlight_augroup = vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
 			vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 				buffer = event.buf,
