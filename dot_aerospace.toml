@@ -108,8 +108,6 @@ gaps.outer.right =      0
     # 'tell application "Terminal" to tell (do script) to activate' '''
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-    alt-slash = 'layout tiles horizontal vertical'
-    alt-comma = 'layout accordion horizontal vertical'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
     ctrl-cmd-h = 'focus left'
@@ -117,7 +115,7 @@ gaps.outer.right =      0
     ctrl-cmd-k = 'focus up'
     ctrl-cmd-l = 'focus right'
 
-    # Command-key versions of the move/layout shortcuts
+    # Move windows (workspace / position / monitor) and change layout
     cmd-shift-1 = 'move-node-to-workspace 1'
     cmd-shift-2 = 'move-node-to-workspace 2'
     cmd-shift-3 = 'move-node-to-workspace 3'
@@ -127,38 +125,17 @@ gaps.outer.right =      0
     cmd-shift-7 = 'move-node-to-workspace 7'
     cmd-shift-8 = 'move-node-to-workspace 8'
     cmd-shift-9 = 'move-node-to-workspace 9'
-    ctrl-cmd-shift-h = 'move left'
-    ctrl-cmd-shift-j = 'move down'
-    ctrl-cmd-shift-k = 'move up'
-    ctrl-cmd-shift-l = 'move right'
+    cmd-shift-h = 'move left'
+    cmd-shift-j = 'move down'
+    cmd-shift-k = 'move up'
+    cmd-shift-l = 'move right'
     ctrl-cmd-m = 'move-node-to-monitor --wrap-around --focus-follows-window next'
     ctrl-cmd-slash = 'layout tiles horizontal vertical'
     ctrl-cmd-comma = 'layout accordion horizontal vertical'
 
-    # Move window within the workspace
-    alt-shift-h = 'move left'
-    alt-shift-j = 'move down'
-    alt-shift-k = 'move up'
-    alt-shift-l = 'move right'
-
-    # Move window to another workspace
-    alt-shift-1 = 'move-node-to-workspace 1'
-    alt-shift-2 = 'move-node-to-workspace 2'
-    alt-shift-3 = 'move-node-to-workspace 3'
-    alt-shift-4 = 'move-node-to-workspace 4'
-    alt-shift-5 = 'move-node-to-workspace 5'
-    alt-shift-6 = 'move-node-to-workspace 6'
-    alt-shift-7 = 'move-node-to-workspace 7'
-    alt-shift-8 = 'move-node-to-workspace 8'
-    alt-shift-9 = 'move-node-to-workspace 9'
-
-    # Move window to the next monitor
-    alt-shift-tab = 'move-node-to-monitor --wrap-around --focus-follows-window next'
-
-
     # See: https://nikitabobko.github.io/AeroSpace/commands#resize
-    alt-minus = 'resize smart -50'
-    alt-equal = 'resize smart +50'
+    ctrl-cmd-minus = 'resize smart -50'
+    ctrl-cmd-equal = 'resize smart +50'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     cmd-1 = 'workspace 1'
@@ -171,10 +148,10 @@ gaps.outer.right =      0
     cmd-8 = 'workspace 8'
     cmd-9 = 'workspace 9'
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
-    alt-tab = 'workspace-back-and-forth'
+    ctrl-cmd-tab = 'workspace-back-and-forth'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-    alt-shift-semicolon = 'mode service'
+    ctrl-cmd-semicolon = 'mode service'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -193,7 +170,7 @@ gaps.outer.right =      0
     cmd-shift-l = ['join-with right', 'mode main']
 
 
-    # Move window to workspace (same as alt-shift-number in main mode)
+    # Move window to workspace (same as cmd-shift-number in main mode)
     1 = ['move-node-to-workspace 1', 'mode main']
     2 = ['move-node-to-workspace 2', 'mode main']
     3 = ['move-node-to-workspace 3', 'mode main']
